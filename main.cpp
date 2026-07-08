@@ -86,14 +86,14 @@ public:
   
     void printGraph() const {
         if (isEmpty()) {
-            cout << "\n⚠️  Graph is empty. Add some edges first." << endl;
+            cout << "\n  Graph is empty. Add some edges first." << endl;
             return;
         }
         
         cout << "\n" << endl;
         cout << "                     GRAPH STRUCTURE                          " << endl;
         cout << "\n" << endl;
-        cout << left << setw(25) << "📍 NODE" << "CONNECTIONS" << endl;
+        cout << left << setw(25) << " NODE" << "CONNECTIONS" << endl;
         cout << "\n" << endl;
         
         vector<string> nodes = getAllNodes();
@@ -104,7 +104,7 @@ public:
             
             const auto& neighbors = adjacencyList.at(node);
             if (neighbors.empty()) {
-                cout << "⚠️  Isolated (no connections)";
+                cout << "  Isolated (no connections)";
             } else {
                 for (size_t i = 0; i < neighbors.size(); i++) {
                     if (i > 0) cout << ", ";
@@ -224,11 +224,11 @@ public:
         
         for (size_t i = 1; i < path.size(); i++) {
             cout << "        │" << endl;
-            cout << "        ▼" << endl;
+            cout << "        v" << endl;
             if (i == path.size() - 1) {
-                cout << "    🏁 END: " << path[i] << endl;
+                cout << "     END: " << path[i] << endl;
             } else {
-                cout << "    📍 " << path[i] << endl;
+                cout << "  " << path[i] << endl;
             }
         }
         
@@ -238,7 +238,7 @@ public:
         cout << "   Number of Stops: " << path.size() - 1 << endl;
         cout << "    Route: ";
         
-        // Compact path representation
+   
         for (size_t i = 0; i < path.size(); i++) {
             cout << path[i];
             if (i < path.size() - 1) cout << " → ";
@@ -326,7 +326,7 @@ public:
                     edgeCount++;
                 }
             } else {
-                cout << "⚠️  Skipping invalid line: " << line << endl;
+                cout << "  Skipping invalid line: " << line << endl;
             }
         }
         
@@ -335,7 +335,7 @@ public:
                  << " edges with " << getNodeCount() << " nodes." << endl;
             return true;
         } else {
-            cout << "❌ No valid edges found in input." << endl;
+            cout << " No valid edges found in input." << endl;
             return false;
         }
     }
@@ -373,7 +373,7 @@ private:
     void displayWelcome() {
         cout << "\n";
         cout << "" << endl;
-        cout << "            🎓 CAMPUS NAVIGATION SYSTEM 🎓                " << endl;
+        cout << "             CAMPUS NAVIGATION SYSTEM                 " << endl;
         cout << "                   with Custom Map Input                  " << endl;
         cout << "\n" << endl;
         cout << "\nWelcome! You can either use our predefined campus map or create" << endl;
@@ -461,7 +461,7 @@ private:
             if (ss >> u >> v >> weight) {
                 if (campusMap.addEdge(u, v, weight)) {
                     edgeCount++;
-                    cout << "   ✅ Added: " << u << " ←" << weight << "→ " << v << endl;
+                    cout << "    Added: " << u << " ←" << weight << "→ " << v << endl;
                 }
             } else {
                 cout << "    Invalid format. Use: Location1 Location2 Distance" << endl;
@@ -637,7 +637,7 @@ private:
         
         int count = 0;
         for (const auto& node : nodes) {
-            cout << "   " << left << setw(25) << ("📍 " + node);
+            cout << "   " << left << setw(25) << (" " + node);
             count++;
             
             if (count % 3 == 0) cout << endl;
