@@ -15,13 +15,12 @@ using namespace std;
 class Graph {
 private:
     unordered_map<string, vector<pair<string, int>>> adjacencyList;
-    
-    // Helper to validate node existence
+
     bool nodeExists(const string& node) const {
         return adjacencyList.find(node) != adjacencyList.end();
     }
     
-    // Trim whitespace from string
+
     string trim(const string& str) const {
         size_t first = str.find_first_not_of(' ');
         if (first == string::npos) return "";
@@ -30,7 +29,7 @@ private:
     }
 
 public:
-    // Modified addEdge with validation
+
     bool addEdge(const string& u, const string& v, int weight) {
         if (weight <= 0) {
             cerr << "Error: Edge weight must be positive. Got: " << weight << endl;
@@ -46,36 +45,36 @@ public:
         }
         
         adjacencyList[u_trimmed].push_back({v_trimmed, weight});
-        adjacencyList[v_trimmed].push_back({u_trimmed, weight}); // Undirected graph
+        adjacencyList[v_trimmed].push_back({u_trimmed, weight}); 
         
         return true;
     }
     
-    // Clear the entire graph
+
     void clear() {
         adjacencyList.clear();
     }
     
-    // Check if graph is empty
+
     bool isEmpty() const {
         return adjacencyList.empty();
     }
     
-    // Get number of nodes
+
     int getNodeCount() const {
         return adjacencyList.size();
     }
     
-    // Get number of edges
+
     int getEdgeCount() const {
         int count = 0;
         for (const auto& node : adjacencyList) {
             count += node.second.size();
         }
-        return count / 2; // Undirected graph, each edge counted twice
+        return count / 2;
     }
     
-    // Get all nodes for display/validation
+  
     vector<string> getAllNodes() const {
         vector<string> nodes;
         for (const auto& pair : adjacencyList) {
@@ -84,7 +83,7 @@ public:
         return nodes;
     }
     
-    // Display the graph structure
+  
     void printGraph() const {
         if (isEmpty()) {
             cout << "\n⚠️  Graph is empty. Add some edges first." << endl;
@@ -120,7 +119,6 @@ public:
              << getEdgeCount() << " edges" << endl;
     }
     
-    // Enhanced Dijkstra with proper error handling
     pair<vector<string>, int> dijkstra(const string& start, const string& end) {
         vector<string> path;
         int totalDistance = -1;
@@ -130,7 +128,7 @@ public:
             return {path, totalDistance};
         }
         
-        // Input validation
+
         string start_trimmed = trim(start);
         string end_trimmed = trim(end);
         
@@ -148,8 +146,7 @@ public:
             cout << "Start and end nodes are the same." << endl;
             return {{start_trimmed}, 0};
         }
-        
-        // Initialize distance and parent maps
+
         unordered_map<string, int> distance;
         unordered_map<string, string> parent;
         
@@ -157,7 +154,7 @@ public:
             distance[node.first] = INT_MAX;
         }
         
-        // Priority queue: (distance, node)
+
         priority_queue<pair<int, string>,
                       vector<pair<int, string>>,
                       greater<pair<int, string>>> minHeap;
@@ -166,22 +163,21 @@ public:
         parent[start_trimmed] = "";
         minHeap.push({0, start_trimmed});
         
-        // Dijkstra's algorithm
+
         while (!minHeap.empty()) {
             auto [currentDist, currentNode] = minHeap.top();
             minHeap.pop();
-            
-            // Skip if we found a better path already
+
             if (currentDist > distance[currentNode]) {
                 continue;
             }
             
-            // Early exit if we reached destination
+
             if (currentNode == end_trimmed) {
                 break;
             }
             
-            // Explore neighbors
+
             for (const auto& neighbor : adjacencyList.at(currentNode)) {
                 string nextNode = neighbor.first;
                 int edgeWeight = neighbor.second;
@@ -195,13 +191,12 @@ public:
             }
         }
         
-        // Reconstruct path if destination is reachable
+   
         if (distance[end_trimmed] == INT_MAX) {
             cout << "No path exists from " << start << " to " << end << endl;
             return {path, totalDistance};
         }
-        
-        // Build path from end to start
+
         string currentNode = end_trimmed;
         while (currentNode != "") {
             path.push_back(currentNode);
@@ -214,7 +209,6 @@ public:
         return {path, totalDistance};
     }
     
-    // Display path in a user-friendly format
     void displayPath(const vector<string>& path, int distance) const {
         if (path.empty()) {
             cout << "No path to display." << endl;
@@ -252,7 +246,7 @@ public:
         cout << endl;
     }
     
-    // Find nodes within certain distance
+
     vector<string> findNodesWithinDistance(const string& start, int maxDistance) {
         vector<string> reachableNodes;
         
@@ -310,7 +304,7 @@ public:
         return reachableNodes;
     }
     
-    // Load graph from user input string
+
     bool loadFromString(const string& input) {
         clear();
         stringstream ss(input);
@@ -346,7 +340,7 @@ public:
         }
     }
     
-    // Export graph to string format
+
     string exportToString() const {
         if (isEmpty()) return "";
         
@@ -359,7 +353,7 @@ public:
                 string v = neighbor.first;
                 int weight = neighbor.second;
                 
-                // Avoid duplicate edges (undirected graph)
+     
                 if (!exportedEdges[u][v] && !exportedEdges[v][u]) {
                     ss << u << " " << v << " " << weight << ";\n";
                     exportedEdges[u][v] = true;
@@ -391,16 +385,14 @@ private:
         isCustomMap = false;
         
         cout << "\n🗺️  Loading Predefined Campus Map..." << endl;
-        
-        // Core academic buildings
+
         campusMap.addEdge("Hostel", "Main Gate", 5);
         campusMap.addEdge("Main Gate", "Admin Block", 3);
         campusMap.addEdge("Admin Block", "Library", 4);
         campusMap.addEdge("Library", "Computer Lab", 2);
         campusMap.addEdge("Computer Lab", "ECE Department", 3);
         campusMap.addEdge("ECE Department", "Cafeteria", 4);
-        
-        // Additional connections
+
         campusMap.addEdge("Hostel", "Cafeteria", 7);
         campusMap.addEdge("Main Gate", "Library", 6);
         campusMap.addEdge("Admin Block", "Cafeteria", 5);
@@ -517,7 +509,7 @@ private:
         campusMap.clear();
         
         if (choice == "1") {
-            // City Map
+
             campusMap.addEdge("Home", "Supermarket", 3);
             campusMap.addEdge("Home", "Park", 2);
             campusMap.addEdge("Supermarket", "Mall", 4);
@@ -528,7 +520,7 @@ private:
             cout << "✅ City Map loaded (7 locations)" << endl;
             
         } else if (choice == "2") {
-            // Office Map
+   
             campusMap.addEdge("Reception", "IT Dept", 2);
             campusMap.addEdge("Reception", "HR Dept", 1);
             campusMap.addEdge("IT Dept", "Server Room", 1);
@@ -539,7 +531,7 @@ private:
             cout << "✅ Office Map loaded (7 locations)" << endl;
             
         } else if (choice == "3") {
-            // University Map
+  
             campusMap.addEdge("Dorm A", "Science Building", 5);
             campusMap.addEdge("Dorm B", "Library", 4);
             campusMap.addEdge("Library", "Science Building", 2);
@@ -550,7 +542,7 @@ private:
             cout << "✅ University Map loaded (8 locations)" << endl;
             
         } else if (choice == "4") {
-            // Transportation Map
+
             campusMap.addEdge("Station A", "Station B", 4);
             campusMap.addEdge("Station B", "Station C", 3);
             campusMap.addEdge("Station C", "Station D", 5);
@@ -562,7 +554,7 @@ private:
             
         } else {
             cout << "Invalid choice. Loading default city map." << endl;
-            loadSampleMap(); // Recursive call with default
+            loadSampleMap(); 
             return;
         }
         
@@ -605,7 +597,7 @@ private:
         vector<string> nodes = campusMap.getAllNodes();
         sort(nodes.begin(), nodes.end());
         
-        // Display nodes in columns
+    
         for (size_t i = 0; i < nodes.size(); i++) {
             cout << "   • " << left << setw(20) << nodes[i];
             if ((i + 1) % 3 == 0) cout << endl;
@@ -681,7 +673,7 @@ private:
         
         cout << "Enter distance between them: ";
         cin >> weight;
-        cin.ignore();  // Clear newline
+        cin.ignore();  
         
         if (campusMap.addEdge(node1, node2, weight)) {
             cout << "\n✅ Connection added successfully!" << endl;
@@ -764,7 +756,7 @@ public:
         
         displayWelcome();
         
-        // Always start with predefined map
+        
         initializePredefinedMap();
         
         while (true) {
