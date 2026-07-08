@@ -90,11 +90,11 @@ public:
             return;
         }
         
-        cout << "\n═══════════════════════════════════════════════════════════════" << endl;
+        cout << "\n" << endl;
         cout << "                     GRAPH STRUCTURE                          " << endl;
-        cout << "═══════════════════════════════════════════════════════════════" << endl;
+        cout << "\n" << endl;
         cout << left << setw(25) << "📍 NODE" << "CONNECTIONS" << endl;
-        cout << "───────────────────────────────────────────────────────────────" << endl;
+        cout << "\n" << endl;
         
         vector<string> nodes = getAllNodes();
         sort(nodes.begin(), nodes.end());
@@ -114,8 +114,8 @@ public:
             cout << endl;
         }
         
-        cout << "═══════════════════════════════════════════════════════════════" << endl;
-        cout << "📊 Statistics: " << getNodeCount() << " nodes, " 
+        cout << "\n" << endl;
+        cout << " Statistics: " << getNodeCount() << " nodes, " 
              << getEdgeCount() << " edges" << endl;
     }
     
@@ -215,12 +215,12 @@ public:
             return;
         }
         
-        cout << "\n═══════════════════════════════════════════════════════════════" << endl;
+        cout << "\n" << endl;
         cout << "                     SHORTEST PATH FOUND                       " << endl;
-        cout << "═══════════════════════════════════════════════════════════════" << endl;
+        cout << "\n" << endl;
         
         // ASCII art path visualization
-        cout << "    🚩 START: " << path[0] << endl;
+        cout << "     START: " << path[0] << endl;
         
         for (size_t i = 1; i < path.size(); i++) {
             cout << "        │" << endl;
@@ -232,11 +232,11 @@ public:
             }
         }
         
-        cout << "═══════════════════════════════════════════════════════════════" << endl;
-        cout << "📊 PATH SUMMARY:" << endl;
-        cout << "   • Total Distance: " << distance << " units" << endl;
-        cout << "   • Number of Stops: " << path.size() - 1 << endl;
-        cout << "   • Route: ";
+        cout << "\n" << endl;
+        cout << " PATH SUMMARY:" << endl;
+        cout << "   Total Distance: " << distance << " units" << endl;
+        cout << "   Number of Stops: " << path.size() - 1 << endl;
+        cout << "    Route: ";
         
         // Compact path representation
         for (size_t i = 0; i < path.size(); i++) {
@@ -311,7 +311,7 @@ public:
         string line;
         int edgeCount = 0;
         
-        cout << "\n📝 Parsing your map input..." << endl;
+        cout << "\n Parsing your map input..." << endl;
         
         while (getline(ss, line, ';')) {
             line = trim(line);
@@ -331,7 +331,7 @@ public:
         }
         
         if (edgeCount > 0) {
-            cout << "✅ Successfully loaded " << edgeCount 
+            cout << " Successfully loaded " << edgeCount 
                  << " edges with " << getNodeCount() << " nodes." << endl;
             return true;
         } else {
@@ -372,10 +372,10 @@ private:
     
     void displayWelcome() {
         cout << "\n";
-        cout << "╔══════════════════════════════════════════════════════════════╗" << endl;
-        cout << "║              🎓 CAMPUS NAVIGATION SYSTEM 🎓                 ║" << endl;
-        cout << "║                    with Custom Map Input                     ║" << endl;
-        cout << "╚══════════════════════════════════════════════════════════════╝" << endl;
+        cout << "" << endl;
+        cout << "            🎓 CAMPUS NAVIGATION SYSTEM 🎓                " << endl;
+        cout << "                   with Custom Map Input                  " << endl;
+        cout << "\n" << endl;
         cout << "\nWelcome! You can either use our predefined campus map or create" << endl;
         cout << "your own custom map with any locations you want!" << endl;
     }
@@ -384,7 +384,7 @@ private:
         campusMap.clear();
         isCustomMap = false;
         
-        cout << "\n🗺️  Loading Predefined Campus Map..." << endl;
+        cout << "\n  Loading Predefined Campus Map..." << endl;
 
         campusMap.addEdge("Hostel", "Main Gate", 5);
         campusMap.addEdge("Main Gate", "Admin Block", 3);
@@ -402,20 +402,20 @@ private:
         campusMap.addEdge("Auditorium", "Parking Lot", 4);
         campusMap.addEdge("Parking Lot", "Main Gate", 2);
         
-        cout << "✅ Predefined map loaded with " 
+        cout << " Predefined map loaded with " 
              << campusMap.getNodeCount() << " locations." << endl;
     }
     
     void createCustomMap() {
-        cout << "\n═══════════════════════════════════════════════════════════════" << endl;
+        cout << "\n" << endl;
         cout << "                    CREATE CUSTOM MAP                           " << endl;
-        cout << "═══════════════════════════════════════════════════════════════" << endl;
+        cout << "\n" << endl;
         
         cout << "\nYou can create your own map! Here are your options:" << endl;
-        cout << "\n1️⃣  Interactive Mode (Enter edges one by one)" << endl;
-        cout << "2️⃣  Bulk Input Mode (Enter all edges at once)" << endl;
-        cout << "3️⃣  Load Sample Map (City, Office, etc.)" << endl;
-        cout << "0️⃣  Go Back" << endl;
+        cout << "\n 1. Interactive Mode (Enter edges one by one)" << endl;
+        cout << "2.  Bulk Input Mode (Enter all edges at once)" << endl;
+        cout << "3. Load Sample Map (City, Office, etc.)" << endl;
+        cout << "or 0 to Go Back" << endl;
         
         cout << "\nChoose input method (0-3): ";
         string choice;
@@ -438,9 +438,9 @@ private:
     }
     
     void interactiveMapInput() {
-        cout << "\n───────────────────────────────────────────────────────────────" << endl;
+        cout << "\n" << endl;
         cout << "               INTERACTIVE MAP CREATION                         " << endl;
-        cout << "───────────────────────────────────────────────────────────────" << endl;
+        cout << "\n" << endl;
         
         cout << "\nEnter edges one by one. Type 'done' when finished." << endl;
         cout << "Format: <Location1> <Location2> <Distance>" << endl;
@@ -464,21 +464,21 @@ private:
                     cout << "   ✅ Added: " << u << " ←" << weight << "→ " << v << endl;
                 }
             } else {
-                cout << "   ❌ Invalid format. Use: Location1 Location2 Distance" << endl;
-                cout << "   💡 Example: Home Supermarket 3" << endl;
+                cout << "    Invalid format. Use: Location1 Location2 Distance" << endl;
+                cout << "    Example: Home Supermarket 3" << endl;
             }
         }
         
-        cout << "\n✅ Custom map created with " << edgeCount 
+        cout << "\n Custom map created with " << edgeCount 
              << " edges and " << campusMap.getNodeCount() << " locations." << endl;
     }
     
     void bulkMapInput() {
-        cout << "\n───────────────────────────────────────────────────────────────" << endl;
+        cout << "\n" << endl;
         cout << "                 BULK MAP INPUT                                 " << endl;
-        cout << "───────────────────────────────────────────────────────────────" << endl;
+        cout << "\n" << endl;
         
-        cout << "\n📝 Enter all edges at once, separated by semicolons (;)" << endl;
+        cout << "\n Enter all edges at once, separated by semicolons (;)" << endl;
         cout << "Format: Location1 Location2 Distance; Location3 Location4 Distance; ..." << endl;
         cout << "\nExample Input:" << endl;
         cout << "Home Office 5; Office Gym 2; Home Mall 8; Mall Cinema 3" << endl;
@@ -488,19 +488,19 @@ private:
         getline(cin, input);
         
         if (campusMap.loadFromString(input)) {
-            cout << "\n✅ Bulk input successful!" << endl;
+            cout << "\n Bulk input successful!" << endl;
         }
     }
     
     void loadSampleMap() {
-        cout << "\n───────────────────────────────────────────────────────────────" << endl;
+        cout << "\n" << endl;
         cout << "                 CHOOSE SAMPLE MAP                              " << endl;
-        cout << "───────────────────────────────────────────────────────────────" << endl;
+        cout << "\n" << endl;
         
-        cout << "\n1️⃣  City Map (Places in a city)" << endl;
-        cout << "2️⃣  Office Map (Office building layout)" << endl;
-        cout << "3️⃣  University Map (Different campus)" << endl;
-        cout << "4️⃣  Transportation Map (Bus/Train stations)" << endl;
+        cout << "\n 1.  City Map (Places in a city)" << endl;
+        cout << "2.  Office Map (Office building layout)" << endl;
+        cout << "3.  University Map (Different campus)" << endl;
+        cout << "4.  Transportation Map (Bus/Train stations)" << endl;
         
         cout << "\nChoose sample map (1-4): ";
         string choice;
@@ -517,7 +517,7 @@ private:
             campusMap.addEdge("Park", "Gym", 3);
             campusMap.addEdge("Gym", "Cinema", 2);
             campusMap.addEdge("Supermarket", "Bank", 5);
-            cout << "✅ City Map loaded (7 locations)" << endl;
+            cout << " City Map loaded (7 locations)" << endl;
             
         } else if (choice == "2") {
    
@@ -528,7 +528,7 @@ private:
             campusMap.addEdge("Conference Room", "Cafeteria", 3);
             campusMap.addEdge("Cafeteria", "IT Dept", 4);
             campusMap.addEdge("Server Room", "Manager Office", 3);
-            cout << "✅ Office Map loaded (7 locations)" << endl;
+            cout << " Office Map loaded (7 locations)" << endl;
             
         } else if (choice == "3") {
   
@@ -539,7 +539,7 @@ private:
             campusMap.addEdge("Cafeteria", "Sports Center", 6);
             campusMap.addEdge("Library", "Arts Building", 4);
             campusMap.addEdge("Arts Building", "Auditorium", 2);
-            cout << "✅ University Map loaded (8 locations)" << endl;
+            cout << " University Map loaded (8 locations)" << endl;
             
         } else if (choice == "4") {
 
@@ -550,7 +550,7 @@ private:
             campusMap.addEdge("Station B", "Bus Terminal", 2);
             campusMap.addEdge("Bus Terminal", "Airport", 8);
             campusMap.addEdge("Station D", "Airport", 6);
-            cout << "✅ Transportation Map loaded (6 locations)" << endl;
+            cout << " Transportation Map loaded (6 locations)" << endl;
             
         } else {
             cout << "Invalid choice. Loading default city map." << endl;
@@ -563,37 +563,37 @@ private:
     
     void exportCurrentMap() {
         if (campusMap.isEmpty()) {
-            cout << "\n⚠️  No map to export. Create or load a map first." << endl;
+            cout << "\n  No map to export. Create or load a map first." << endl;
             return;
         }
         
         string mapData = campusMap.exportToString();
         
-        cout << "\n═══════════════════════════════════════════════════════════════" << endl;
+        cout << "\n" << endl;
         cout << "                    EXPORT MAP DATA                            " << endl;
-        cout << "═══════════════════════════════════════════════════════════════" << endl;
+        cout << "\n" << endl;
         
-        cout << "\n📋 Copy the text below to save your map:" << endl;
-        cout << "───────────────────────────────────────────────────────────────" << endl;
+        cout << "\n Copy the text below to save your map:" << endl;
+        cout << "\n" << endl;
         cout << mapData;
-        cout << "───────────────────────────────────────────────────────────────" << endl;
+        cout << "\n" << endl;
         
         cout << "\n💡 You can paste this later in Bulk Input Mode to reload the map." << endl;
     }
     
     void findAndDisplayPath() {
         if (campusMap.isEmpty()) {
-            cout << "\n⚠️  No map loaded! Please create or load a map first." << endl;
+            cout << "\n  No map loaded! Please create or load a map first." << endl;
             return;
         }
         
         string start, end;
         
-        cout << "\n═══════════════════════════════════════════════════════════════" << endl;
+        cout << "\n" << endl;
         cout << "                     FIND SHORTEST PATH                        " << endl;
-        cout << "═══════════════════════════════════════════════════════════════" << endl;
+        cout << "\n" << endl;
         
-        cout << "\n📋 Available locations:" << endl;
+        cout << "\n Available locations:" << endl;
         vector<string> nodes = campusMap.getAllNodes();
         sort(nodes.begin(), nodes.end());
         
@@ -610,7 +610,7 @@ private:
         cout << "Enter destination: ";
         getline(cin, end);
         
-        cout << "\n⚡ Calculating shortest path..." << endl;
+        cout << "\n Calculating shortest path..." << endl;
         
         auto [path, distance] = campusMap.dijkstra(start, end);
         
@@ -621,19 +621,19 @@ private:
     
     void showAllLocations() {
         if (campusMap.isEmpty()) {
-            cout << "\n⚠️  No map loaded! Please create or load a map first." << endl;
+            cout << "\n  No map loaded! Please create or load a map first." << endl;
             return;
         }
         
-        cout << "\n═══════════════════════════════════════════════════════════════" << endl;
+        cout << "\n" << endl;
         cout << "                     ALL LOCATIONS                             " << endl;
-        cout << "═══════════════════════════════════════════════════════════════" << endl;
+        cout << "\n" << endl;
         
         vector<string> nodes = campusMap.getAllNodes();
         sort(nodes.begin(), nodes.end());
         
-        cout << "\n📍 Total Locations: " << nodes.size() << endl;
-        cout << "───────────────────────────────────────────────────────────────" << endl;
+        cout << "\n Total Locations: " << nodes.size() << endl;
+        cout << "\n" << endl;
         
         int count = 0;
         for (const auto& node : nodes) {
@@ -644,7 +644,7 @@ private:
         }
         if (count % 3 != 0) cout << endl;
         
-        cout << "───────────────────────────────────────────────────────────────" << endl;
+        cout << "\n" << endl;
     }
     
     void showGraphStructure() {
@@ -653,7 +653,7 @@ private:
     
     void addNewConnection() {
         if (campusMap.isEmpty() && !isCustomMap) {
-            cout << "\n⚠️  Please create a custom map first to add connections." << endl;
+            cout << "\n  Please create a custom map first to add connections." << endl;
             cout << "   Use option 2 from the main menu." << endl;
             return;
         }
@@ -661,9 +661,9 @@ private:
         string node1, node2;
         int weight;
         
-        cout << "\n═══════════════════════════════════════════════════════════════" << endl;
+        cout << "\n" << endl;
         cout << "                   ADD NEW CONNECTION                          " << endl;
-        cout << "═══════════════════════════════════════════════════════════════" << endl;
+        cout << "\n"<< endl;
         
         cout << "\nEnter first location: ";
         getline(cin, node1);
@@ -676,11 +676,11 @@ private:
         cin.ignore();  
         
         if (campusMap.addEdge(node1, node2, weight)) {
-            cout << "\n✅ Connection added successfully!" << endl;
+            cout << "\n Connection added successfully!" << endl;
             cout << "   " << node1 << " ←" << weight << "→ " << node2 << endl;
             
             if (!isCustomMap) {
-                cout << "\n💡 Note: You've modified the predefined map. " << endl;
+                cout << "\n Note: You've modified the predefined map. " << endl;
                 cout << "   Consider creating a custom map for your changes." << endl;
             }
         }
@@ -688,16 +688,16 @@ private:
     
     void findNearbyPlaces() {
         if (campusMap.isEmpty()) {
-            cout << "\n⚠️  No map loaded! Please create or load a map first." << endl;
+            cout << "\n  No map loaded! Please create or load a map first." << endl;
             return;
         }
         
         string start;
         int maxDistance;
         
-        cout << "\n═══════════════════════════════════════════════════════════════" << endl;
+        cout << "\n" << endl;
         cout << "                     FIND NEARBY PLACES                        " << endl;
-        cout << "═══════════════════════════════════════════════════════════════" << endl;
+        cout << "\n" << endl;
         
         cout << "\nEnter your current location: ";
         getline(cin, start);
@@ -707,41 +707,41 @@ private:
         cin.ignore();
         
         if (maxDistance <= 0) {
-            cout << "⚠️  Distance must be positive!" << endl;
+            cout << "  Distance must be positive!" << endl;
             return;
         }
         
         vector<string> nearby = campusMap.findNodesWithinDistance(start, maxDistance);
         
         if (nearby.empty()) {
-            cout << "\n😔 No places found within " << maxDistance << " units." << endl;
+            cout << "\n No places found within " << maxDistance << " units." << endl;
             cout << "   Try increasing the distance or check your location." << endl;
         } else {
-            cout << "\n🎯 Places reachable within " << maxDistance << " units:" << endl;
-            cout << "───────────────────────────────────────────────────────────────" << endl;
+            cout << "\n Places reachable within " << maxDistance << " units:" << endl;
+            cout << "\n" << endl;
             for (const auto& place : nearby) {
                 cout << "   • " << place << endl;
             }
-            cout << "───────────────────────────────────────────────────────────────" << endl;
+            cout << "" << endl;
             cout << "Total: " << nearby.size() << " locations" << endl;
         }
     }
     
     void displayCurrentMapInfo() {
-        cout << "\n═══════════════════════════════════════════════════════════════" << endl;
+        cout << "\n" << endl;
         cout << "                     CURRENT MAP INFO                          " << endl;
-        cout << "═══════════════════════════════════════════════════════════════" << endl;
+        cout << "\n" << endl;
         
         if (campusMap.isEmpty()) {
-            cout << "\n⚠️  No map currently loaded." << endl;
+            cout << "\n  No map currently loaded." << endl;
         } else {
-            cout << "\n📊 Map Statistics:" << endl;
-            cout << "   • Number of Locations: " << campusMap.getNodeCount() << endl;
-            cout << "   • Number of Paths/Connections: " << campusMap.getEdgeCount() << endl;
-            cout << "   • Map Type: " << (isCustomMap ? "Custom Map" : "Predefined Campus Map") << endl;
+            cout << "\n Map Statistics:" << endl;
+            cout << "    Number of Locations: " << campusMap.getNodeCount() << endl;
+            cout << "    Number of Paths/Connections: " << campusMap.getEdgeCount() << endl;
+            cout << "    Map Type: " << (isCustomMap ? "Custom Map" : "Predefined Campus Map") << endl;
             
             if (isCustomMap) {
-                cout << "   💡 This is your custom map. Export it to save for later!" << endl;
+                cout << "    This is your custom map. Export it to save for later!" << endl;
             }
         }
     }
@@ -760,27 +760,27 @@ public:
         initializePredefinedMap();
         
         while (true) {
-            cout << "\n═══════════════════════════════════════════════════════════════" << endl;
+            cout << "\n" << endl;
             cout << "                         MAIN MENU                              " << endl;
-            cout << "═══════════════════════════════════════════════════════════════" << endl;
+            cout << "\n" << endl;
             
-            cout << "\n🗺️  MAP OPTIONS:" << endl;
-            cout << "   1️⃣  Use Predefined Campus Map" << endl;
-            cout << "   2️⃣  Create Custom Map (Your own locations)" << endl;
-            cout << "   3️⃣  Export Current Map Data" << endl;
+            cout << "\n  MAP OPTIONS:" << endl;
+            cout << "   1.  Use Predefined Campus Map" << endl;
+            cout << "   2. Create Custom Map (Your own locations)" << endl;
+            cout << "3.  Export Current Map Data" << endl;
             
-            cout << "\n📍 NAVIGATION OPTIONS:" << endl;
-            cout << "   4️⃣  Find Shortest Path" << endl;
-            cout << "   5️⃣  View All Locations" << endl;
-            cout << "   6️⃣  View Graph Structure" << endl;
-            cout << "   7️⃣  Add New Connection" << endl;
-            cout << "   8️⃣  Find Nearby Places" << endl;
+            cout << "\n NAVIGATION OPTIONS:" << endl;
+            cout << "   4. Find Shortest Path" << endl;
+            cout << "   5.  View All Locations" << endl;
+            cout << "   6.  View Graph Structure" << endl;
+            cout << "   7.  Add New Connection" << endl;
+            cout << "   8.  Find Nearby Places" << endl;
             
-            cout << "\n📊 SYSTEM OPTIONS:" << endl;
-            cout << "   9️⃣  Show Current Map Info" << endl;
-            cout << "   0️⃣  Exit" << endl;
+            cout << "\n SYSTEM OPTIONS:" << endl;
+            cout << "  9.  Show Current Map Info" << endl;
+            cout << "   0  Exit" << endl;
             
-            cout << "\n═══════════════════════════════════════════════════════════════" << endl;
+            cout << "\n" << endl;
             cout << "Current Map: " << (isCustomMap ? "Custom" : "Predefined Campus") 
                  << " (" << campusMap.getNodeCount() << " locations)" << endl;
             cout << "Enter your choice (0-9): ";
@@ -807,13 +807,12 @@ public:
             } else if (choice == "9") {
                 displayCurrentMapInfo();
             } else if (choice == "0") {
-                cout << "\n═══════════════════════════════════════════════════════════════" << endl;
+                cout << "\n" << endl;
                 cout << "                 THANK YOU FOR USING OUR SYSTEM!               " << endl;
-                cout << "                       GOODBYE! 👋                            " << endl;
-                cout << "═══════════════════════════════════════════════════════════════" << endl;
+                cout << "\n" << endl;
                 break;
             } else {
-                cout << "⚠️  Invalid choice. Please enter a number between 0 and 9." << endl;
+                cout << "  Invalid choice. Please enter a number between 0 and 9." << endl;
             }
             
             cout << "\nPress Enter to continue...";
